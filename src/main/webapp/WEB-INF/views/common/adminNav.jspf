@@ -1,0 +1,14 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<nav class="sidebar" aria-label="Menu Admin">
+  <a class="brand" href="${ctx}/admin/monan"><%@ include file="/WEB-INF/views/common/logo.jspf" %> FastBox Admin</a>
+  <a class="nav ${active == 'monan' ? 'active' : ''}" href="${ctx}/admin/monan">Món ăn</a>
+  <a class="nav ${active == 'hoadon' ? 'active' : ''}" href="${ctx}/admin/hoadon">Hóa đơn</a>
+  <a class="nav ${active == 'nhanvien' ? 'active' : ''}" href="${ctx}/admin/nhanvien">Nhân viên</a>
+  <a class="nav ${active == 'nhaphang' ? 'active' : ''}" href="${ctx}/admin/nhaphang">Nhập hàng</a>
+  <a class="nav ${active == 'doanhthu' ? 'active' : ''}" href="${ctx}/admin/doanhthu">Doanh thu</a>
+  <div class="foot">
+    Đăng nhập: <b style="color:#fff"><c:out value="${sessionScope.user.fullName}"/></b><br>
+    <a href="${ctx}/order">Xem trang Order</a> · <a href="${ctx}/chuanbi">Trang Chuẩn bị</a><br>
+    <a href="${ctx}/logout">Đăng xuất</a>
+  </div>
+</nav>

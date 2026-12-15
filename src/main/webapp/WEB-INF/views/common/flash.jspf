@@ -1,0 +1,16 @@
+<c:if test="${not empty sessionScope.flash}">
+  <p class="alert alert-ok"><c:out value="${sessionScope.flash}"/></p>
+  <c:remove var="flash" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.flashError}">
+  <p class="alert alert-err"><c:out value="${sessionScope.flashError}"/></p>
+  <c:remove var="flashError" scope="session"/>
+</c:if>
+<c:if test="${not empty error}">
+  <p class="alert alert-err"><c:out value="${error}"/></p>
+</c:if>
+<c:if test="${not empty errors}">
+  <div class="alert alert-err"><b>Dữ liệu chưa hợp lệ:</b>
+    <ul><c:forEach var="e" items="${errors}"><li><c:out value="${e}"/></li></c:forEach></ul>
+  </div>
+</c:if>

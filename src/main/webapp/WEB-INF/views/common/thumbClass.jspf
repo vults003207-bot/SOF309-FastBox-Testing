@@ -1,0 +1,14 @@
+<c:choose>
+  <c:when test="${m.loaiMon == 'Khô gà'}"><c:set var="tc" value="t-kho-ga"/></c:when>
+  <c:when test="${m.loaiMon == 'Đồ đóng gói sẵn'}"><c:set var="tc" value="t-dong-goi"/></c:when>
+  <c:when test="${m.loaiMon == 'Bánh mì & bánh ngọt'}"><c:set var="tc" value="t-banh-mi"/></c:when>
+  <c:when test="${m.loaiMon == 'Bánh bao'}"><c:set var="tc" value="t-banh-bao"/></c:when>
+  <c:when test="${m.loaiMon == 'Nước đóng chai'}"><c:set var="tc" value="t-nuoc"/></c:when>
+  <c:otherwise><c:set var="tc" value=""/></c:otherwise>
+</c:choose>
+<%-- imgUrl: đường dẫn ảnh của món. Ảnh trong project (assets/img/monan/...) thì thêm context path; link http(s) thì giữ nguyên --%>
+<c:choose>
+  <c:when test="${empty m.hinhAnh}"><c:set var="imgUrl" value=""/></c:when>
+  <c:when test="${fn:startsWith(m.hinhAnh, 'http')}"><c:set var="imgUrl" value="${m.hinhAnh}"/></c:when>
+  <c:otherwise><c:set var="imgUrl" value="${pageContext.request.contextPath}/${m.hinhAnh}"/></c:otherwise>
+</c:choose>
